@@ -25,7 +25,7 @@ public class BymlEditorViewModel : TextEditorBase
     public override void Read()
     {
         RevrsReader reader = new(Handle.Source);
-        ImmutableByml byml = new(ref reader);
+        ImmutableByml byml = new(ref reader, skipVersionCheck: true);
         Endianness = byml.Endianness;
         Version = byml.Header.Version;
         View.TextEditor.Text = byml.ToYaml();
