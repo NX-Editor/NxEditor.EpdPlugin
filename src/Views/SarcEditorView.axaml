@@ -26,7 +26,6 @@
 
     <Grid>
         <TreeView Name="DropClient"
-                  Grid.Row="1"
                   Margin="5"
                   AutoScrollToSelectedItem="True"
                   Background="Transparent"
@@ -98,13 +97,11 @@
             <TreeView.ItemTemplate>
                 <TreeDataTemplate ItemsSource="{Binding Children}">
                     <Grid>
-                        <TextBlock Grid.Column="1"
-                                   HorizontalAlignment="Left"
+                        <TextBlock HorizontalAlignment="Left"
                                    DoubleTapped="RenameDoubleTapped"
                                    IsVisible="{Binding !IsRenaming, Mode=TwoWay}"
                                    Text="{Binding Name}" />
-                        <TextBox Grid.Column="1"
-                                 AcceptsTab="False"
+                        <TextBox AcceptsTab="False"
                                  AttachedToVisualTree="RenameClientAttached"
                                  Classes="Inline"
                                  IsVisible="{Binding IsRenaming, Mode=TwoWay}"
@@ -131,22 +128,22 @@
                   RowDefinitions="Auto,Auto,Auto">
                 <Button Classes="Hyperlink" Command="{Binding ChangeFindMode}">
                     <pi:Icon Value="fa-solid fa-angle-up">
-                        <i:Interaction.Behaviors>
-                            <ia:DataTriggerBehavior Binding="{Binding IsReplacing}"
-                                                    ComparisonCondition="Equal"
-                                                    Value="False">
-                                <ia:ChangePropertyAction PropertyName="Value"
-                                                         TargetObject="{Binding $parent[Button].Content}"
-                                                         Value="fa-solid fa-angle-down" />
-                            </ia:DataTriggerBehavior>
-                            <ia:DataTriggerBehavior Binding="{Binding IsReplacing}"
-                                                    ComparisonCondition="Equal"
-                                                    Value="True">
-                                <ia:ChangePropertyAction PropertyName="Value"
-                                                         TargetObject="{Binding $parent[Button].Content}"
-                                                         Value="fa-solid fa-angle-up" />
-                            </ia:DataTriggerBehavior>
-                        </i:Interaction.Behaviors>
+                        <Interaction.Behaviors>
+                            <DataTriggerBehavior Binding="{Binding IsReplacing}"
+                                                 ComparisonCondition="Equal"
+                                                 Value="False">
+                                <ChangePropertyAction PropertyName="Value"
+                                                      TargetObject="{Binding $parent[Button].Content}"
+                                                      Value="fa-solid fa-angle-down" />
+                            </DataTriggerBehavior>
+                            <DataTriggerBehavior Binding="{Binding IsReplacing}"
+                                                 ComparisonCondition="Equal"
+                                                 Value="True">
+                                <ChangePropertyAction PropertyName="Value"
+                                                      TargetObject="{Binding $parent[Button].Content}"
+                                                      Value="fa-solid fa-angle-up" />
+                            </DataTriggerBehavior>
+                        </Interaction.Behaviors>
                     </pi:Icon>
                 </Button>
 
@@ -162,18 +159,18 @@
                          KeyDown="FieldKeyDown"
                          Text="{Binding FindField}"
                          PlaceholderText="Find...">
-                    <i:Interaction.Behaviors>
-                        <ia:DataTriggerBehavior Binding="{Binding IsReplacing}"
-                                                ComparisonCondition="Equal"
-                                                Value="False">
+                    <Interaction.Behaviors>
+                        <DataTriggerBehavior Binding="{Binding IsReplacing}"
+                                             ComparisonCondition="Equal"
+                                             Value="False">
                             <behaviors:FocusTextBox />
-                        </ia:DataTriggerBehavior>
-                        <ia:DataTriggerBehavior Binding="{Binding IsFinding}"
-                                                ComparisonCondition="Equal"
-                                                Value="True">
+                        </DataTriggerBehavior>
+                        <DataTriggerBehavior Binding="{Binding IsFinding}"
+                                             ComparisonCondition="Equal"
+                                             Value="True">
                             <behaviors:FocusTextBox />
-                        </ia:DataTriggerBehavior>
-                    </i:Interaction.Behaviors>
+                        </DataTriggerBehavior>
+                    </Interaction.Behaviors>
                 </TextBox>
 
                 <TextBox Name="ReplaceField"

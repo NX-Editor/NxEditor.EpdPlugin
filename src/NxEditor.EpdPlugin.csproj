@@ -20,8 +20,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia.Xaml.Interactions" Version="11.3.0.6" />
-    <PackageReference Include="Avalonia.Xaml.Interactivity" Version="11.3.0.6" />
     <PackageReference Include="Avalonia.AvaloniaEdit" Version="12.0.0">
       <Private>false</Private>
       <ExcludeAssets>runtime</ExcludeAssets>
@@ -30,25 +28,26 @@
       <Private>false</Private>
       <ExcludeAssets>runtime</ExcludeAssets>
     </PackageReference>
-    <PackageReference Include="Avalonia" Version="12.0.1">
+    <PackageReference Include="Avalonia" Version="12.2.1">
       <Private>false</Private>
       <ExcludeAssets>runtime</ExcludeAssets>
     </PackageReference>
-    <PackageReference Include="BymlLibrary" Version="2.1.18" />
+    <PackageReference Include="BymlLibrary" Version="2.2.0" />
     <PackageReference Include="CsYaz0" Version="1.0.2" />
     <PackageReference Include="MessageStudio" Version="1.1.1" />
     <PackageReference Include="NxEditor.PluginBase" Version="1.6.0">
       <Private>false</Private>
       <ExcludeAssets>runtime</ExcludeAssets>
     </PackageReference>
-    <PackageReference Include="Optris.Icons.Avalonia" Version="12.0.6">
+    <PackageReference Include="Optris.Icons.Avalonia" Version="12.2.1">
       <Private>false</Private>
       <ExcludeAssets>runtime</ExcludeAssets>
     </PackageReference>
     <PackageReference Include="BfevLibrary" Version="0.12.1" />
-    <PackageReference Include="Optris.Icons.Avalonia.MaterialDesign" Version="12.0.6" />
+    <PackageReference Include="Optris.Icons.Avalonia.MaterialDesign" Version="12.2.1" />
     <PackageReference Include="RstbLibrary" Version="1.0.2" />
-    <PackageReference Include="SarcLibrary" Version="3.3.4" />
+    <PackageReference Include="SarcLibrary" Version="3.3.5" />
+    <PackageReference Include="Xaml.Behaviors.Interactions" Version="12.2.0" />
   </ItemGroup>
 
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">
